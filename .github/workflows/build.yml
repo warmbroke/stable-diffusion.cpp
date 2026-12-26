@@ -138,6 +138,7 @@ jobs:
             cuda-nvcc-12-8 \
             cuda-cudart-dev-12-8 \
             cuda-cccl-12-8 \
+            cuda-nvml-dev-12-8 \
             libcublas-dev-12-8 \
             libcurand-dev-12-8 \
             libnvjitlink-dev-12-8 \
@@ -148,6 +149,7 @@ jobs:
           for f in /usr/local/cuda-12.8/bin/nvcc \
                    /usr/local/cuda-12.8/include/cublas_v2.h \
                    /usr/local/cuda-12.8/include/cub/cub.cuh \
+                   /usr/local/cuda-12.8/include/nvml.h \
                    /usr/local/cuda-12.8/lib64/libcudart.so \
                    /usr/local/cuda-12.8/lib64/libcublas.so \
                    /usr/local/cuda-12.8/lib64/libcublasLt.so \
