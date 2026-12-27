@@ -127,6 +127,16 @@ jobs:
           sudo apt-get autoremove -y
           df -h
 
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 10.15.1
+
       - name: Install CUDA Toolkit
         run: |
           wget -q https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
@@ -175,7 +185,7 @@ jobs:
             -DSD_OPENSSL=OFF \
             -DSD_BUILD_SHARED_LIBS=ON \
             -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --config Release -j $(nproc)
+          cmake --build build --config Release --parallel "$(nproc)"
 
       - name: Bundle CUDA runtime libraries
         run: |
